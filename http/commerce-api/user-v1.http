@@ -1,0 +1,27 @@
+### 회원가입
+POST {{commerce-api}}/api/v1/users
+Content-Type: application/json
+
+{
+  "loginId": "user01",
+  "password": "abcd12!@",
+  "name": "홍길동",
+  "birthDate": "1990-05-15",
+  "email": "user01@example.com",
+  "gender": "MALE"
+}
+
+### 내 정보 조회
+GET {{commerce-api}}/api/v1/users/me
+X-Loopers-LoginId: user01
+X-Loopers-LoginPw: abcd12!@
+
+### 비밀번호 수정
+PATCH {{commerce-api}}/api/v1/users/me/password
+Content-Type: application/json
+X-Loopers-LoginId: user01
+X-Loopers-LoginPw: abcd12!@
+
+{
+  "newPassword": "newpw34$%"
+}
