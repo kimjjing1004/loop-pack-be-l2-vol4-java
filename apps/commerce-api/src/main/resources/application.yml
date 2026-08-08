@@ -45,6 +45,16 @@ outbox:
     fixed-delay-ms: 1000
     batch-size: 100
 
+# 대기열 (8주차)
+queue:
+  admission:
+    enabled: ${QUEUE_ADMISSION_ENABLED:true}
+    # 커넥션풀(40) × 안전율(0.3) = 유효 12 → 매 500ms 배치에 12명 pop = 초당 24명 입장
+    fixed-delay-ms: 500
+    batch-size: 12
+  token:
+    ttl-seconds: 300  # 5분 — 사용자가 토큰 받고 주문까지 완료할 여유
+
 # PG 시뮬레이터 — 별도 SpringBoot 앱으로 로컬 실행 가정
 pg:
   simulator:
